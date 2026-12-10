@@ -9,5 +9,5 @@ figure; plot(t, out.R0_inst);
 xlabel('Days'); ylabel('R_0(t)'); title('Instantaneous R_0');
 
 figure; plot(t, out.v_fun);
-xlabel('Days'); ylabel('v\_fun(t)'); title('Vaccine Coverage');
+xlabel('Days'); ylabel('coverage of new entrants'); title('Vaccine Coverage (v\_fun(t - \tau))');
 end

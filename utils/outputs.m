@@ -9,9 +9,10 @@ incidence = lambda .* S;     % new infections per day
 
 R0_inst = B./(p.gamma + p.mu);
 
-% vaccine function
+% vaccine coverage as used by rhs_seir: coverage of people entering at
+% time t, who were vaccinated at birth, i.e. v_fun evaluated at t - p.tau
 if isfield(p,'v_fun') && ~isempty(p.v_fun)
-    v = arrayfun(@(tt) p.v_fun(tt,p), t);
+    v = arrayfun(@(tt) p.v_fun(tt - p.tau, p), t);
 else
     v = zeros(size(t));
 end

@@ -1,8 +1,13 @@
 function dx = rhs_seir(t, x, p)
 %   deterministic model
 %   changing transmission rate due to school terms
-%   delay of 4 yrs from birth to susceptible class; low contact rate for
-%   infants
+%   recruitment delay p.tau (4 yrs): people enter S (or R if vaccinated
+%   at birth) at age tau, so the birth rate and vaccine coverage are taken
+%   at t - p.tau. N counts only people aged >= tau (under-4s are not
+%   modelled). with constant births and population this is an exact fixed
+%   delay; births use the current N rather than N(t - tau), which would
+%   only matter if the population changed over time. no separate infant
+%   contact rate.
 %   after vaccine/recovery, not susceptible again
 %   set v(t) for vaccinations, set 0 for pre vaccine era
 %   
